@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skorapi - ja.is Product Search API</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        h1 { color: #333; }
+        h2 { color: #555; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Skorapi - ja.is Product Search API</h1>
+    <p>A serverless API for searching products on ja.is</p>
+
+    <h2>Endpoint</h2>
+    <pre>GET /.netlify/functions/search?q=YOUR_SEARCH_TERM</pre>
+
+    <h2>Example</h2>
+    <pre>fetch('/.netlify/functions/search?q=skógjafir')
+  .then(res => res.json())
+  .then(data => console.log(data));</pre>
+
+    <h2>Response Format</h2>
+    <pre>[
+  {
+    "id": 12345,
+    "title": "Product Name",
+    "price": 1990,
+    "brand": "Brand Name",
+    "merchant": "Store Name",
+    "verslun": "Brand or Store",
+    "image": "https://...",
+    "link": "https://ja.is/...",
+    "category": "Category Name",
+    "target_group": "Börn|Herrar|Dömur|Gæludýr"
+  }
+]</pre>
+
+    <h2>Try it</h2>
+    <input type="text" id="searchInput" placeholder="Enter search term" style="padding: 10px; width: 300px;">
+    <button onclick="search()" style="padding: 10px 20px;">Search</button>
+    <pre id="results" style="max-height: 400px; overflow-y: auto;"></pre>
+
+    <script>
+        async function search() {
+            const query = document.getElementById('searchInput').value;
+            if (!query) return;
+            
+            document.getElementById('results').textContent = 'Loading...';
+            
+            try {
+                const res = await fetch(`/.netlify/functions/search?q=${encodeURIComponent(query)}`);
+                const data = await res.json();
+                document.getElementById('results').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('results').textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') search();
+        });
+    </script>
+</body>
+</html>
+
