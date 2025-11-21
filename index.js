@@ -110,7 +110,7 @@ app.get('/search', async (req, res) => {
                 const container = $('.offer-product-container');
                 const categoryId = container.attr('data-event-product-category-id');
                 
-                // Construct clean URL (if relative)
+                // Construct clean URL (if relative) add
                 const fullLink = link ? (link.startsWith('http') ? link : `https://ja.is${link}`) : null;
 
                 // Find category info if ID exists
